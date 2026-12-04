@@ -19,7 +19,7 @@
         @endif
 
         <div class="field {{ $errors->has('image') ? 'field--error' : '' }}">
-            <label for="f-image">Foto@if (! $item->exists)<em>*</em>@endif</label>
+            <label for="f-image">Foto @if (! $item->exists)<em>*</em>@endif</label>
 
             <div class="upload" data-upload>
                 <div class="upload-preview" data-upload-preview>

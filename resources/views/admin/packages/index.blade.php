@@ -127,7 +127,7 @@
                 <ul data-preview-list>
                     @foreach ($rows[$first->id] as $row)
                         @if ($row['visible'])
-                            <li><span>{{ $row['meetings'] }}× pertemuan@if ($row['bonus']) <em>+{{ $row['bonus'] }}× gratis</em>@endif</span><b>Rp{{ number_format($row['price'], 0, ',', '.') }}</b></li>
+                            <li><span>{{ $row['meetings'] }}× pertemuan @if ($row['bonus']) <em>+{{ $row['bonus'] }}× gratis</em>@endif</span><b>Rp{{ number_format($row['price'], 0, ',', '.') }}</b></li>
                         @endif
                     @endforeach
                 </ul>
