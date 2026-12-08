@@ -85,9 +85,16 @@ class ScheduleController extends Controller
 
         $weekStart = $data['scope'] === 'week' ? $this->monday($data['minggu'] ?? null)->toDateString() : null;
         $saved = 0;
+        $warnings = [];
 
         foreach ($data['days'] as $day) {
             foreach ($times as $time) {
+                $other = ScheduleSlot::with('location')->where('weekday', (int) $day)->where('time', $time)
+                    ->where('is_active', true)->where('location_id', '!=', $data['location_id'])->first();
+                if ($other) {
+                    $warnings[] = Schedule::DAYS[(int) $day] . ' ' . Schedule::timeLabel($time) . " juga ada slot di {$other->location?->pool}. Pastikan ada pelatih yang bisa menangani.";
+                }
+
                 ScheduleSlot::updateOrCreate(
                     ['location_id' => $data['location_id'], 'weekday' => (int) $day, 'time' => $time],
                     ['capacity' => $data['capacity'], 'week_start' => $weekStart, 'is_active' => true]
@@ -96,7 +103,7 @@ class ScheduleController extends Controller
             }
         }
 
-        return back()->with('success', "{$saved} slot disimpan.");
+        return back()->with('success', "{$saved} slot disimpan.")->with('warning', array_values(array_unique($warnings)));
     }
 
     /** Hentikan / aktifkan slot, atau ubah batas murid. */

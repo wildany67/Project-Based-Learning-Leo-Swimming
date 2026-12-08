@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\Location;
 use App\Models\Registration;
 use App\Models\ScheduleSlot;
 
@@ -69,6 +70,54 @@ class Schedule
             });
 
         return $map;
+    }
+
+    /**
+     * Peringatan (bukan larangan) untuk jadwal seorang murid:
+     * slot belum dibuat, slot melebihi batas, atau Pak Leo sudah punya kelas di kolam lain pada jam yang sama.
+     *
+     * @return array<int,string>
+     */
+    public static function warnings(Registration $r): array
+    {
+        if (! $r->schedule_time || empty($r->schedule)) {
+            return [];
+        }
+
+        $location = Location::where('pool', $r->location)->first();
+        $occupancy = self::occupancy();
+        $out = [];
+
+        foreach ($r->schedule as $day) {
+            $weekday = array_search($day, self::DAYS, true);
+            $label = $day . ' ' . self::timeLabel($r->schedule_time);
+
+            $slot = $location
+                ? ScheduleSlot::where('location_id', $location->id)->where('weekday', $weekday)
+                    ->where('time', $r->schedule_time)->where('is_active', true)->first()
+                : null;
+
+            if (! $slot) {
+                $out[] = "Belum ada slot {$label} di {$r->location}. Buat dulu di halaman Jadwal.";
+            } else {
+                $filled = count($occupancy[self::key($r->location, $day, $r->schedule_time)] ?? []);
+                if ($filled > $slot->capacity) {
+                    $out[] = "Slot {$label} di {$r->location} melebihi batas ({$filled} dari maksimal {$slot->capacity} murid).";
+                }
+            }
+
+            $others = ScheduleSlot::with('location')->where('weekday', $weekday)->where('time', $r->schedule_time)
+                ->where('is_active', true)->when($location, fn ($q) => $q->where('location_id', '!=', $location->id))->get();
+
+            foreach ($others as $other) {
+                $pool = (string) $other->location?->pool;
+                if (count($occupancy[self::key($pool, $day, $r->schedule_time)] ?? []) > 0) {
+                    $out[] = "Jadwal bentrok: {$label} juga ada kelas di {$pool}. Pastikan ada pelatih yang bisa menangani.";
+                }
+            }
+        }
+
+        return array_values(array_unique($out));
     }
 
     public static function key(string $pool, string $day, string $time): string

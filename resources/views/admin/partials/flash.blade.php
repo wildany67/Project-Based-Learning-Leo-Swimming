@@ -13,3 +13,17 @@
         <span>{{ session('error') }}</span>
     </div>
 @endif
+
+@if (session('warning'))
+    <div class="flash flash--warning" role="alert">
+        <x-admin.icon name="warning" :size="18" />
+        <div>
+            <b>Perhatian</b>
+            <ul>
+                @foreach ((array) session('warning') as $warning)
+                    <li>{{ $warning }}</li>
+                @endforeach
+            </ul>
+        </div>
+    </div>
+@endif

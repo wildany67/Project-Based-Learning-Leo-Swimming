@@ -1,0 +1,6 @@
+CAPTION (tulisan di bawah foto) - salin satu per satu ke kolom caption:
+
+1-latihan-renang-cepat.jpg        ->  Latihan renang cepat
+2-pelatih-memberi-aba-aba.jpg     ->  Pelatih memberi aba-aba
+3-pelatih-mengawasi-latihan.jpg   ->  Pelatih mengawasi latihan
+4-pelatih-memantau-murid.jpg      ->  Pelatih memantau murid

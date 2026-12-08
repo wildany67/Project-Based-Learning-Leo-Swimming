@@ -136,15 +136,29 @@ class RegistrationController extends Controller
         $registration->save();
         $registration->log('Status diubah menjadi ' . Registration::STATUSES[$data['status']] . ' oleh ' . $request->user()->name);
 
-        return back()->with('success', "Status {$registration->child_name}: " . Registration::STATUSES[$data['status']] . '.');
+        $warnings = $data['status'] === Registration::CONFIRMED ? Schedule::warnings($registration) : [];
+
+        return back()
+            ->with('success', "Status {$registration->child_name}: " . Registration::STATUSES[$data['status']] . '.')
+            ->with('warning', $warnings);
     }
 
-    /** Centang / lepas "Bukti transfer sudah saya cek". */
+    /**
+     * Centang "Bukti transfer sudah saya cek". Cukup sekali klik: setelah tercentang, centang
+     * dikunci dan permintaan berikutnya diabaikan, jadi riwayat tidak bisa dibanjiri.
+     */
     public function payment(Request $request, Registration $registration): RedirectResponse
     {
-        $registration->update(['payment_checked' => $request->boolean('payment_checked')]);
+        if (! $request->boolean('payment_checked')) {
+            return back();
+        }
 
-        if ($registration->payment_checked) {
+        // update bersyarat: kalau dua permintaan masuk bersamaan, hanya satu yang berhasil
+        $changed = Registration::whereKey($registration->getKey())
+            ->where('payment_checked', false)
+            ->update(['payment_checked' => true]);
+
+        if ($changed) {
             $registration->log('Bukti transfer sudah dicek oleh ' . $request->user()->name);
         }
 
@@ -166,7 +180,9 @@ class RegistrationController extends Controller
         ]);
         $registration->log('Jadwal diubah menjadi ' . $registration->schedule_text);
 
-        return back()->with('success', 'Jadwal disimpan.');
+        $warnings = $registration->status === Registration::CONFIRMED ? Schedule::warnings($registration) : [];
+
+        return back()->with('success', 'Jadwal disimpan.')->with('warning', $warnings);
     }
 
     public function notes(Request $request, Registration $registration): RedirectResponse
