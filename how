@@ -1,0 +1,304 @@
+[33mcommit 51d312ad0cc783390585860a85e284a1e335fb76[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: wildany67 <wildanyfarisqi19@gmail.com>
+Date:   Tue Dec 8 21:27:16 2026 +0700
+
+    Update jam latihan dan foto
+
+ 1-latihan-renang-cepat.jpg                         | Bin [31m0[m -> [32m237950[m bytes
+ 2-pelatih-memberi-aba-aba.jpg                      | Bin [31m0[m -> [32m221313[m bytes
+ 3-pelatih-mengawasi-latihan.jpg                    | Bin [31m0[m -> [32m155540[m bytes
+ 4-pelatih-memantau-murid.jpg                       | Bin [31m0[m -> [32m109396[m bytes
+ CAPTION.txt                                        |   6 [32m+++[m
+ .../Controllers/Admin/RegistrationController.php   |  26 [32m++++++++[m[31m--[m
+ app/Http/Controllers/Admin/ScheduleController.php  |   9 [32m+++[m[31m-[m
+ app/Support/Schedule.php                           |  49 [32m+++++++++++++++++++[m
+ database/seeders/GallerySeeder.php                 |  53 [32m+++++++++++++++++++++[m
+ public/css/admin.css                               |   3 [32m++[m
+ .../images/gallery/murid-latihan-renang-cepat.jpg  | Bin [31m0[m -> [32m198868[m bytes
+ public/images/gallery/pak-leo-memantau-murid.jpg   | Bin [31m0[m -> [32m113085[m bytes
+ public/images/gallery/pak-leo-memberi-aba-aba.jpg  | Bin [31m0[m -> [32m200596[m bytes
+ public/images/gallery/pak-leo-mengawasi-kolam.jpg  | Bin [31m0[m -> [32m159965[m bytes
+ public/images/profil/leo.jpg                       | Bin [31m257869[m -> [32m212974[m bytes
+ resources/views/admin/partials/flash.blade.php     |  14 [32m++++++[m
+ 16 files changed, 154 insertions(+), 6 deletions(-)
+
+[33mcommit c4f4b9244c9521e27e897d33c95318df26f90c1c[m
+Merge: 8217e44 87e9e98
+Author: asrofirofi331-ship-it <asrofirofi331@gmail.com>
+Date:   Tue Dec 8 21:24:03 2026 +0700
+
+    Update backend Leo Swimming versi perbaikan
+
+[33mcommit 8217e446d22f895a8cfb092af7bdc353659e1846[m
+Author: asrofirofi331-ship-it <asrofirofi331@gmail.com>
+Date:   Tue Dec 8 21:12:30 2026 +0700
+
+    Update backend Leo Swimming
+
+ .editorconfig                                      |   18 [32m+[m
+ .env.example                                       |   70 [32m+[m
+ .gitattributes                                     |   11 [32m+[m
+ .gitignore                                         |   24 [32m+[m
+ BACKEND-FIX-GUIDE.md                               |   52 [32m+[m
+ README.md                                          |  223 [32m+[m
+ app/Console/Commands/CreateAdmin.php               |   68 [32m+[m
+ app/Http/Controllers/Admin/AdminController.php     |   37 [32m+[m
+ app/Http/Controllers/Admin/AuthController.php      |   70 [32m+[m
+ app/Http/Controllers/Admin/ContentController.php   |   33 [32m+[m
+ app/Http/Controllers/Admin/DashboardController.php |   93 [32m+[m
+ app/Http/Controllers/Admin/GalleryController.php   |  105 [32m+[m
+ app/Http/Controllers/Admin/HelpController.php      |   15 [32m+[m
+ app/Http/Controllers/Admin/LocationController.php  |  105 [32m+[m
+ app/Http/Controllers/Admin/PackageController.php   |  144 [32m+[m
+ .../Controllers/Admin/RegistrationController.php   |  218 [32m+[m
+ app/Http/Controllers/Admin/ScheduleController.php  |  142 [32m+[m
+ app/Http/Controllers/Admin/SettingController.php   |   77 [32m+[m
+ app/Http/Controllers/Admin/StudentController.php   |  107 [32m+[m
+ .../Controllers/Admin/TestimonialController.php    |   59 [32m+[m
+ app/Http/Controllers/Controller.php                |    8 [32m+[m
+ app/Http/Controllers/MidtransQrisController.php    |   61 [32m+[m
+ app/Http/Controllers/PageController.php            |  110 [32m+[m
+ app/Http/Controllers/RegistrationController.php    |  220 [32m+[m
+ app/Models/Attendance.php                          |   13 [32m+[m
+ app/Models/GalleryItem.php                         |   43 [32m+[m
+ app/Models/Location.php                            |   44 [32m+[m
+ app/Models/Package.php                             |   72 [32m+[m
+ app/Models/Registration.php                        |  226 [32m+[m
+ app/Models/RegistrationLog.php                     |   15 [32m+[m
+ app/Models/ScheduleSlot.php                        |   46 [32m+[m
+ app/Models/Setting.php                             |   85 [32m+[m
+ app/Models/SiteSetting.php                         |   10 [32m+[m
+ app/Models/Testimonial.php                         |   26 [32m+[m
+ app/Models/User.php                                |   49 [32m+[m
+ app/Providers/AppServiceProvider.php               |   41 [32m+[m
+ app/Support/RegistrationForm.php                   |   34 [32m+[m
+ app/Support/Schedule.php                           |  104 [32m+[m
+ app/Support/SiteContent.php                        |  181 [32m+[m
+ artisan                                            |   18 [32m+[m
+ assets-source/README.md                            |   12 [32m+[m
+ assets-source/figma-export/.gitkeep                |    0
+ assets-source/foto-asli/.gitkeep                   |    0
+ assets-source/foto-asli/pak-leo-asli.png           |  Bin [31m0[m -> [32m2016084[m bytes
+ assets-source/logo-asli/.gitkeep                   |    0
+ assets-source/logo-asli/logo-asli.png              |  Bin [31m0[m -> [32m302259[m bytes
+ bootstrap/app.php                                  |   18 [32m+[m
+ bootstrap/cache/.gitignore                         |    2 [32m+[m
+ bootstrap/providers.php                            |    7 [32m+[m
+ composer.json                                      |   88 [32m+[m
+ composer.lock                                      | 8518 [32m++++++++++++++++++++[m
+ config/app.php                                     |  126 [32m+[m
+ config/auth.php                                    |  117 [32m+[m
+ config/cache.php                                   |  117 [32m+[m
+ config/database.php                                |  184 [32m+[m
+ config/filesystems.php                             |   80 [32m+[m
+ config/leo.php                                     |  109 [32m+[m
+ config/logging.php                                 |  132 [32m+[m
+ config/mail.php                                    |  118 [32m+[m
+ config/midtrans.php                                |    7 [32m+[m
+ config/queue.php                                   |  129 [32m+[m
+ config/services.php                                |   38 [32m+[m
+ config/session.php                                 |  217 [32m+[m
+ database/.gitignore                                |    1 [32m+[m
+ database/factories/UserFactory.php                 |   45 [32m+[m
+ .../0001_01_01_000000_create_users_table.php       |   49 [32m+[m
+ .../0001_01_01_000001_create_cache_table.php       |   35 [32m+[m
+ .../0001_01_01_000002_create_jobs_table.php        |   57 [32m+[m
+ ...026_10_27_000001_create_registrations_table.php |   37 [32m+[m
+ .../2026_10_27_000002_create_packages_table.php    |   34 [32m+[m
+ .../2026_10_27_000003_create_locations_table.php   |   28 [32m+[m
+ ...2026_10_27_000004_create_testimonials_table.php |   28 [32m+[m
+ ...026_10_27_000005_create_gallery_items_table.php |   28 [32m+[m
+ ...9_000001_add_admin_columns_to_registrations.php |   46 [32m+[m
+ ...10_29_000002_create_registration_logs_table.php |   24 [32m+[m
+ .../2026_10_29_000003_create_attendances_table.php |   27 [32m+[m
+ ...26_10_29_000004_create_schedule_slots_table.php |   30 [32m+[m
+ .../2026_10_29_000005_create_settings_table.php    |   22 [32m+[m
+ ...10_29_000006_make_location_address_nullable.php |   23 [32m+[m
+ ...026_11_03_062724_create_site_settings_table.php |   27 [32m+[m
+ ...d_midtrans_payment_columns_to_registrations.php |   33 [32m+[m
+ database/seeders/ContentSeeder.php                 |   66 [32m+[m
+ database/seeders/DatabaseSeeder.php                |   25 [32m+[m
+ database/seeders/DemoSeeder.php                    |  100 [32m+[m
+ docs/PRD.md                                        |  236 [32m+[m
+ docs/README.md                                     |   11 [32m+[m
+ docs/content/.gitkeep                              |    0
+ docs/design/.gitkeep                               |    0
+ docs/design/hero-desktop.png                       |  Bin [31m0[m -> [32m963912[m bytes
+ docs/legal/.gitkeep                                |    0
+ docs/reference/.gitkeep                            |    0
+ package-lock.json                                  | 2621 [32m++++++[m
+ package.json                                       |   17 [32m+[m
+ phpunit.xml                                        |   36 [32m+[m
+ public/.htaccess                                   |   25 [32m+[m
+ public/css/admin.css                               |  636 [32m++[m
+ public/css/base.css                                |   72 [32m+[m
+ public/css/daftar.css                              |   33 [32m+[m
+ public/css/galeri.css                              |   17 [32m+[m
+ public/css/hero.css                                |   54 [32m+[m
+ public/css/kontak.css                              |   12 [32m+[m
+ public/css/layout.css                              |   30 [32m+[m
+ public/css/lokasi.css                              |   16 [32m+[m
+ public/css/profil.css                              |   20 [32m+[m
+ public/css/program.css                             |   26 [32m+[m
+ public/css/responsive.css                          |  111 [32m+[m
+ public/css/testimoni.css                           |   16 [32m+[m
+ public/favicon.ico                                 |    0
+ public/images/README.md                            |   20 [32m+[m
+ public/images/brand/.gitkeep                       |    0
+ public/images/brand/logo.png                       |  Bin [31m0[m -> [32m247676[m bytes
+ public/images/decor/.gitkeep                       |    0
+ public/images/gallery/.gitkeep                     |    0
+ public/images/hero/.gitkeep                        |    0
+ public/images/hero/hero.jpg                        |  Bin [31m0[m -> [32m54912[m bytes
+ public/images/icons/.gitkeep                       |    0
+ public/images/profil/.gitkeep                      |    0
+ public/images/profil/leo.jpg                       |  Bin [31m0[m -> [32m257869[m bytes
+ public/index.php                                   |   20 [32m+[m
+ public/js/admin.js                                 |  382 [32m+[m
+ public/js/app.js                                   |   63 [32m+[m
+ public/robots.txt                                  |    2 [32m+[m
+ resources/css/app.css                              |   17 [32m+[m
+ resources/js/app.js                                |    1 [32m+[m
+ resources/js/bootstrap.js                          |    4 [32m+[m
+ resources/views/admin/auth/login.blade.php         |   73 [32m+[m
+ .../views/admin/content/_photo-modal.blade.php     |   67 [32m+[m
+ .../views/admin/content/_testi-modal.blade.php     |   68 [32m+[m
+ resources/views/admin/content/index.blade.php      |  103 [32m+[m
+ resources/views/admin/dashboard.blade.php          |   83 [32m+[m
+ resources/views/admin/gallery/form.blade.php       |   64 [32m+[m
+ resources/views/admin/gallery/index.blade.php      |   50 [32m+[m
+ resources/views/admin/help/index.blade.php         |   62 [32m+[m
+ resources/views/admin/layouts/admin.blade.php      |   48 [32m+[m
+ resources/views/admin/locations/_modals.blade.php  |   73 [32m+[m
+ resources/views/admin/locations/form.blade.php     |   36 [32m+[m
+ resources/views/admin/locations/index.blade.php    |  106 [32m+[m
+ resources/views/admin/packages/form.blade.php      |   64 [32m+[m
+ resources/views/admin/packages/index.blade.php     |  206 [32m+[m
+ resources/views/admin/partials/flash.blade.php     |   15 [32m+[m
+ .../views/admin/partials/pagination.blade.php      |   18 [32m+[m
+ resources/views/admin/partials/sidebar.blade.php   |   61 [32m+[m
+ .../views/admin/registrations/_manual.blade.php    |   87 [32m+[m
+ .../views/admin/registrations/index.blade.php      |   91 [32m+[m
+ resources/views/admin/registrations/show.blade.php |  166 [32m+[m
+ resources/views/admin/schedule/index.blade.php     |  186 [32m+[m
+ resources/views/admin/settings/index.blade.php     |  124 [32m+[m
+ resources/views/admin/students/index.blade.php     |  120 [32m+[m
+ resources/views/admin/testimonials/form.blade.php  |   40 [32m+[m
+ resources/views/admin/testimonials/index.blade.php |   55 [32m+[m
+ resources/views/components/admin/field.blade.php   |   17 [32m+[m
+ resources/views/components/admin/icon.blade.php    |   47 [32m+[m
+ resources/views/components/admin/modal.blade.php   |   37 [32m+[m
+ resources/views/components/admin/pick.blade.php    |   17 [32m+[m
+ resources/views/components/admin/select.blade.php  |   20 [32m+[m
+ resources/views/components/admin/switch.blade.php  |   20 [32m+[m
+ .../views/components/admin/textarea.blade.php      |   16 [32m+[m
+ resources/views/components/dot.blade.php           |    8 [32m+[m
+ resources/views/components/wave.blade.php          |    8 [32m+[m
+ resources/views/daftar.blade.php                   |  133 [32m+[m
+ resources/views/home.blade.php                     |   23 [32m+[m
+ resources/views/layouts/app.blade.php              |   32 [32m+[m
+ resources/views/partials/footer.blade.php          |   45 [32m+[m
+ resources/views/partials/navbar.blade.php          |   23 [32m+[m
+ resources/views/payment.blade.php                  |  116 [32m+[m
+ resources/views/sections/galeri.blade.php          |   29 [32m+[m
+ resources/views/sections/hero.blade.php            |   51 [32m+[m
+ resources/views/sections/kontak.blade.php          |   14 [32m+[m
+ resources/views/sections/lokasi.blade.php          |   40 [32m+[m
+ resources/views/sections/profil.blade.php          |   39 [32m+[m
+ resources/views/sections/program.blade.php         |   69 [32m+[m
+ resources/views/sections/testimoni.blade.php       |   30 [32m+[m
+ resources/views/welcome.blade.php                  |  277 [32m+[m
+ routes/console.php                                 |    8 [32m+[m
+ routes/web.php                                     |   92 [32m+[m
+ storage/app/.gitignore                             |    4 [32m+[m
+ storage/app/private/.gitignore                     |    2 [32m+[m
+ storage/app/public/.gitignore                      |    2 [32m+[m
+ storage/framework/.gitignore                       |    9 [32m+[m
+ .../0g8X6Rg6TFrjmZE22cgHCvSuymFcgl2yO9x6M9a3       |    1 [32m+[m
+ .../DEJ1VSouQKy9hbCLZr9ax6pOgdVy1ZlL2O4Py45i       |    1 [32m+[m
+ .../MbLa1ZCtMnU26Qc3Ovw2kxcwUqxVAxxESBrB4a3c       |    1 [32m+[m
+ .../WaTHCuebCHdH9NLzuZkAVb0hFUJmEtw1sjYXI3DU       |    1 [32m+[m
+ .../cdmWjyKwsr29XdSjrrsREmHDtst1lcJIX1tnm6Wb       |    1 [32m+[m
+ .../wDTIyMQB0ToC4PZA8JskFzSIObCQf9sFnrOnSq4G       |    1 [32m+[m
+ .../xe2fzYHOJIaqsi3UeorfRN94KtECO9LmzYXNteXG       |    1 [32m+[m
+ storage/framework/testing/.gitignore               |    2 [32m+[m
+ .../views/025c6cace02d22a53fa52bf41122a16e.php     |   15 [32m+[m
+ .../views/09fb4bcbe6ba18ce194a58f245f5f468.php     |   69 [32m+[m
+ .../views/1be77a09877b655498dbd0ed467669bb.php     |   77 [32m+[m
+ .../views/1cbc90de6718c07e6bbb64a31cac9a8e.php     |   12 [32m+[m
+ .../views/1e5e625a6dfc2b6a2e08698254af2df8.php     |   65 [32m+[m
+ .../views/1e9d768ec0f2810ebd73995cd2ae41d1.php     |   33 [32m+[m
+ .../views/20fad91b513de40788e3b673f125eeed.php     |  157 [32m+[m
+ .../views/26dcb28b3be8ca5084b3d999b19ee873.php     |   79 [32m+[m
+ .../views/290108de2502cf31f8c761ddbf35f4b4.php     |    4 [32m+[m
+ .../views/336bb6381b060ba6eadc9532a32a371f.php     |  115 [32m+[m
+ .../views/34bb250c2925e0aef25508ee2dc061c1.php     |  374 [32m+[m
+ .../views/3a3e6db45500683d79bcaa3f3f2a78c0.php     |  132 [32m+[m
+ .../views/3e1ac0c6a31fbc5d027f175a4da29c66.php     |   15 [32m+[m
+ .../views/402e633570740df57b05bc76cb3bb86c.php     |   35 [32m+[m
+ .../views/4380c0361b1bf6ff1131d9680aed8488.php     |    5 [32m+[m
+ .../views/4e275b6a6268d8c4c2cbc74af166f649.php     |    6 [32m+[m
+ .../views/50e3551c7ea31f2692deec9550f7ccdd.php     |   11 [32m+[m
+ .../views/52183ea6837deca1cf1bb47053f0e782.php     |  108 [32m+[m
+ .../views/524956757a1d4dba5ad6b31ccc778a30.php     |  167 [32m+[m
+ .../views/56eb577b63ef61fb48bbb774b5b85bf7.php     |    8 [32m+[m
+ .../views/59006972b5c7e37ff7a61e3ce0ba6216.php     |    4 [32m+[m
+ .../views/5bbe3cbb4cc35885c126ea5f802ee2f4.php     |    5 [32m+[m
+ .../views/6652c0fb18eb8812356cef2bfc1b158f.php     |  357 [32m+[m
+ .../views/6aa0015f081d2b1adbf23fa177cce456.php     |  231 [32m+[m
+ .../views/71ad8abd0f38d42e9da544661d72e02c.php     |   52 [32m+[m
+ .../views/745483ba765706a34ced098af70fe914.php     |   24 [32m+[m
+ .../views/7c6a50b7dad46259353e9c790ac04ec2.php     |   33 [32m+[m
+ .../views/7c77ead597172215d118823a406c0335.php     |   11 [32m+[m
+ .../views/7cdb7f8871ce594efae55f494b5fab41.php     |   80 [32m+[m
+ .../views/81c9450d1a8e9f02b1297611a829e36e.php     |  154 [32m+[m
+ .../views/8730a6913a8ae0c8392b3e548ac4eeef.php     |  180 [32m+[m
+ .../views/8f21197cd25b388e7cfc49d4a3c2200f.php     |   48 [32m+[m
+ .../views/9715fb7cf3123aa2495f39530ca2d698.php     |   12 [32m+[m
+ .../views/9b6a39e7806df12d484e9766abe75096.php     |  182 [32m+[m
+ .../views/ad308bb6c810c6d2b89b1d8e877a4eef.php     |   98 [32m+[m
+ .../views/ad649e2698319e3dd0ce3b99df5b4495.php     |    4 [32m+[m
+ .../views/adc67e4acfdc914e687344c393b924de.php     |   23 [32m+[m
+ .../views/ae895b48e6fa79201d3fac03bc19c8dd.php     |   33 [32m+[m
+ .../views/aedd52a365d9d2d87d52e6c62066b49f.php     |   83 [32m+[m
+ .../views/af9b9b3e76ee3f415eddaa6212262643.php     |   61 [32m+[m
+ .../views/b30acfb82011fa88030ef85a620db58a.php     |   93 [32m+[m
+ .../views/b81e555493dd88935e0d047b2227ffe1.php     |    6 [32m+[m
+ .../views/b90c379cf11b6510c4f75c1b301dcd0e.php     |   60 [32m+[m
+ .../views/bc83a3c1f9e29f8668073ce4827dc5a5.php     |   57 [32m+[m
+ .../views/be19d32a6e0401f0d3bc81ec25f62e2c.php     |  115 [32m+[m
+ .../views/c0232ea6229e073f49750f5c3c008d54.php     |   69 [32m+[m
+ .../views/cdcc33703cedd59a874e26650443dd67.php     |  170 [32m+[m
+ .../views/d114842116e8c8e0615bf4d1cc95df91.php     |   12 [32m+[m
+ .../views/d17456ccb6498047b58ef6aa663ac1f9.php     |  395 [32m+[m
+ .../views/d3b395dc2b7bc9a43d811051509a28fa.php     |    4 [32m+[m
+ .../views/d780f8fcd0228cb94b88791235340392.php     |   79 [32m+[m
+ .../views/d7dc0da29c13b814913b410173b24f89.php     |   46 [32m+[m
+ .../views/e01f38c9c92fc632509e593d3b983446.php     |    5 [32m+[m
+ .../views/ebefcc7d4ec417537a3ae46aa6730085.php     |   28 [32m+[m
+ .../views/f6e4c3e2d4a4e225257ca7f1446ed748.php     |   51 [32m+[m
+ .../views/feb6406413eff140dfd9ec6b437f0907.php     |    4 [32m+[m
+ tests/Feature/ExampleTest.php                      |   19 [32m+[m
+ tests/TestCase.php                                 |   10 [32m+[m
+ tests/Unit/ExampleTest.php                         |   16 [32m+[m
+ vite.config.js                                     |   18 [32m+[m
+ 247 files changed, 26081 insertions(+)
+
+[33mcommit 87e9e989223c960f0100858ab2c0e2bd3c1d4197[m
+Merge: 39a1c6d 08de309
+Author: paschal maulana xena salvino <paschalfino@gmail.com>
+Date:   Fri Dec 4 20:17:17 2026 +0700
+
+    Merge pull request #1 from wildany67/fix-blade-endif
+    
+    Fix error @if di blade
+
+[33mcommit 08de3090db25cdd90bb2e0d2129a21ec26b66a10[m
+Author: Paschal <paschalfino@gmail.com>
+Date:   Fri Dec 4 19:59:20 2026 +0700
+
+    Fix: tambah spasi sebelum @if di blade (error endif)
+
+ resources/views/admin/gallery/form.blade.php   | 4 [32m++[m[31m--[m
+ resources/views/admin/packages/index.blade.php | 4 [32m++[m[31m--[m
+ 2 files changed, 4 insertions(+), 4 deletions(-)
